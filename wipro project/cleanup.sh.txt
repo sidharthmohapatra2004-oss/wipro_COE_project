@@ -1,0 +1,13 @@
+#!/bin/bash
+# Clean system cache and old logs
+
+echo "Cleaning apt cache..."
+sudo apt-get clean
+
+echo "Removing old logs..."
+sudo journalctl --vacuum-time=7d
+
+echo "Deleting trash files..."
+rm -rf ~/.local/share/Trash/*
+
+echo "Cleanup complete!"

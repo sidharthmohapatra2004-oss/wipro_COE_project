@@ -1,0 +1,33 @@
+#!/bin/bash
+# Menu-driven script to run maintenance suite
+
+LOG_FILE="./logs/system_suite.log"
+mkdir -p ./logs
+
+echo "==== System Maintenance Suite ===="
+echo "1. Backup System"
+echo "2. Clean System"
+echo "3. Monitor System"
+echo "4. Exit"
+echo "=================================="
+
+read -p "Enter your choice [1-4]: " choice
+
+case $choice in
+  1)
+    ./backup.sh | tee -a $LOG_FILE
+    ;;
+  2)
+    ./cleanup.sh | tee -a $LOG_FILE
+    ;;
+  3)
+    ./monitor.sh | tee -a $LOG_FILE
+    ;;
+  4)
+    echo "Exiting suite..."
+    exit 0
+    ;;
+  *)
+    echo "Invalid choice!"
+    ;;
+esac
